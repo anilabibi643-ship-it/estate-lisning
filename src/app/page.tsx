@@ -1,103 +1,198 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useState } from "react";
+
+type Property = {
+  id: number;
+  title: string;
+  price: number;
+  location: string;
+  bedrooms: number;
+  bathrooms: number;
+  size: number; // in sqft
+};
+
+const sampleProperties: Property[] = [
+  {
+    id: 1,
+    title: "Luxury Villa in Islamabad",
+    price: 45000000,
+    location: "Islamabad, Pakistan",
+    bedrooms: 5,
+    bathrooms: 4,
+    size: 5000,
+  },
+  {
+    id: 2,
+    title: "Modern Apartment in Lahore",
+    price: 15000000,
+    location: "Lahore, Pakistan",
+    bedrooms: 3,
+    bathrooms: 2,
+    size: 1800,
+  },
+  {
+    id: 3,
+    title: "Family House in Karachi",
+    price: 25000000,
+    location: "Karachi, Pakistan",
+    bedrooms: 4,
+    bathrooms: 3,
+    size: 3200,
+  },
+];
+
+export default function RealEstatePage() {
+  const [search, setSearch] = useState("");
+  const [minPrice, setMinPrice] = useState<number | "">("");
+  const [maxPrice, setMaxPrice] = useState<number | "">("");
+
+  const filtered = sampleProperties.filter((p) => {
+    const matchSearch =
+      search.trim() === "" ||
+      p.title.toLowerCase().includes(search.toLowerCase()) ||
+      p.location.toLowerCase().includes(search.toLowerCase());
+
+    const matchMin = minPrice === "" || p.price >= Number(minPrice);
+    const matchMax = maxPrice === "" || p.price <= Number(maxPrice);
+
+    return matchSearch && matchMin && matchMax;
+  });
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main
+      style={{
+        fontFamily: "Inter, Arial, sans-serif",
+        background: "#f5f7fb",
+        minHeight: "100vh",
+        padding: 24,
+      }}
+    >
+      <section
+        style={{
+          maxWidth: 1000,
+          margin: "0 auto",
+          background: "white",
+          padding: 20,
+          borderRadius: 12,
+          boxShadow: "0 6px 20px rgba(0,0,0,0.08)",
+        }}
+      >
+        <h1
+          style={{
+            margin: 0,
+            fontSize: 28,
+            fontWeight: 800,
+            color: "#0b5cff",
+            textAlign: "center",
+          }}
+        >
+          🏡 Real Estate Listings
+        </h1>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        {/* Filters */}
+        <div
+          style={{
+            display: "flex",
+            gap: 12,
+            marginTop: 20,
+            flexWrap: "wrap",
+          }}
+        >
+          <input
+            type="text"
+            placeholder="Search by title or location..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            style={{
+              flex: 1,
+              padding: 10,
+              borderRadius: 8,
+              border: "1px solid #d0d7e2",
+            }}
+          />
+          <input
+            type="number"
+            placeholder="Min Price"
+            value={minPrice}
+            onChange={(e) => setMinPrice(e.target.value ? Number(e.target.value) : "")}
+            style={{
+              width: 140,
+              padding: 10,
+              borderRadius: 8,
+              border: "1px solid #d0d7e2",
+            }}
+          />
+          <input
+            type="number"
+            placeholder="Max Price"
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(e.target.value ? Number(e.target.value) : "")}
+            style={{
+              width: 140,
+              padding: 10,
+              borderRadius: 8,
+              border: "1px solid #d0d7e2",
+            }}
+          />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+
+        {/* Properties */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+            gap: 20,
+            marginTop: 24,
+          }}
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          {filtered.length === 0 ? (
+            <div style={{ gridColumn: "1/-1", textAlign: "center", color: "#6b7280" }}>
+              No properties found.
+            </div>
+          ) : (
+            filtered.map((p) => (
+              <div
+                key={p.id}
+                style={{
+                  background: "#fafafa",
+                  borderRadius: 12,
+                  padding: 16,
+                  border: "1px solid #e5e7eb",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "#111827" }}>
+                  {p.title}
+                </h3>
+                <div style={{ color: "#374151", fontSize: 14 }}>{p.location}</div>
+                <div style={{ fontWeight: 600, color: "#0b5cff" }}>
+                  Rs {p.price.toLocaleString()}
+                </div>
+                <div style={{ fontSize: 13, color: "#4b5563" }}>
+                  {p.bedrooms} Beds • {p.bathrooms} Baths • {p.size} sqft
+                </div>
+                <button
+                  style={{
+                    marginTop: "auto",
+                    padding: "8px 12px",
+                    borderRadius: 8,
+                    background: "#0b5cff",
+                    color: "white",
+                    border: "none",
+                    cursor: "pointer",
+                  }}
+                  onClick={() => alert(`More details about: ${p.title}`)}
+                >
+                  View Details
+                </button>
+              </div>
+            ))
+          )}
+        </div>
+      </section>
+    </main>
   );
 }
